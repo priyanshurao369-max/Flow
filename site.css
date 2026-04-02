@@ -1,0 +1,359 @@
+/* Shared warm minimal shell — index + article pages */
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap");
+
+:root {
+  --cream: #f5f0e8;
+  --ink: #1a1612;
+  --warm-mid: #6b5e4e;
+  --accent: #c4703f;
+  --accent-light: #e8c4a0;
+  --muted: #9b8f82;
+  --paper: #ede8df;
+  --line: rgba(107, 94, 78, 0.18);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: "DM Sans", sans-serif;
+  font-weight: 300;
+  line-height: 1.7;
+  min-height: 100vh;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.55;
+}
+
+.site-wrap {
+  position: relative;
+  z-index: 1;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 48px 28px 96px;
+}
+
+.nav-home {
+  display: inline-block;
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+  margin-bottom: 32px;
+  transition: color 0.2s;
+}
+
+.nav-home:hover {
+  color: var(--accent);
+}
+
+/* —— Home —— */
+.home-header {
+  border-top: 2px solid var(--ink);
+  padding-top: 28px;
+  margin-bottom: 48px;
+}
+
+.home-eyebrow {
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.home-title {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.home-title em {
+  color: var(--accent);
+  font-style: italic;
+}
+
+.home-lede {
+  margin-top: 16px;
+  font-size: 0.95rem;
+  color: var(--warm-mid);
+  max-width: 36ch;
+}
+
+.article-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.article-card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 28px 28px 26px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.article-card:hover {
+  border-color: rgba(196, 112, 63, 0.35);
+  box-shadow: 0 8px 28px rgba(26, 22, 18, 0.06);
+}
+
+.article-card-kicker {
+  font-family: "DM Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.article-card h2 {
+  font-family: "Playfair Display", serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  line-height: 1.25;
+}
+
+.article-card p {
+  font-size: 0.9rem;
+  color: var(--warm-mid);
+  line-height: 1.65;
+}
+
+.article-card-arrow {
+  margin-top: 16px;
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.article-card:hover .article-card-arrow {
+  color: var(--accent);
+}
+
+/* —— Article (PACER) —— */
+.article-header {
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--line);
+  padding: 24px 0 22px;
+  margin-bottom: 40px;
+}
+
+.article-header h1 {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(1.75rem, 4.5vw, 2.35rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.article-header .subtitle {
+  margin-top: 12px;
+  font-size: 0.95rem;
+  color: var(--warm-mid);
+}
+
+.prose {
+  font-size: 0.925rem;
+  color: var(--warm-mid);
+}
+
+.prose p + p {
+  margin-top: 12px;
+}
+
+.prose strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.prose h2 {
+  font-family: "Playfair Display", serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 40px 0 14px;
+}
+
+.prose h2:first-of-type {
+  margin-top: 0;
+}
+
+.prose h3 {
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 24px 0 8px;
+}
+
+.prose ul {
+  list-style: none;
+  margin: 10px 0 0;
+}
+
+.prose li {
+  position: relative;
+  padding-left: 18px;
+  margin-top: 6px;
+}
+
+.prose li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.stages {
+  background: var(--paper);
+  border-left: 3px solid var(--accent);
+  padding: 20px 24px;
+  border-radius: 2px;
+  margin: 28px 0;
+}
+
+.stages p {
+  font-family: "Playfair Display", serif;
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--ink);
+}
+
+.stages p + p {
+  margin-top: 10px;
+}
+
+.pacer-block {
+  padding: 32px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.pacer-block:last-of-type {
+  border-bottom: none;
+}
+
+.pacer-letter {
+  font-family: "Playfair Display", serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--accent);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.summary-table-wrap {
+  overflow-x: auto;
+  margin: 28px 0 8px;
+}
+
+.summary-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.summary-table th,
+.summary-table td {
+  text-align: left;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.summary-table th {
+  font-family: "DM Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: var(--paper);
+}
+
+.summary-table td:first-child {
+  font-weight: 500;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.golden-rule {
+  margin-top: 40px;
+  padding: 24px 26px;
+  background: var(--ink);
+  color: var(--cream);
+  border-radius: 3px;
+}
+
+.golden-rule h2 {
+  font-family: "Playfair Display", serif;
+  font-size: 1.15rem;
+  margin: 0 0 12px;
+  color: var(--cream);
+}
+
+.golden-rule p {
+  font-size: 0.9rem;
+  line-height: 1.75;
+  opacity: 0.92;
+}
+
+.site-footer {
+  margin-top: 56px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-family: "DM Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+@media (max-width: 520px) {
+  .site-wrap {
+    padding: 36px 20px 72px;
+  }
+
+  .summary-table {
+    font-size: 0.8rem;
+  }
+
+  .summary-table td:first-child {
+    white-space: normal;
+  }
+}

@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The RE·START Loop</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --cream: #F5F0E8;
+    --ink: #1A1612;
+    --warm-mid: #6B5E4E;
+    --accent: #C4703F;
+    --accent-light: #E8C4A0;
+    --muted: #9B8F82;
+    --paper: #EDE8DF;
+    --line: rgba(107,94,78,0.18);
+  }
+
+  html { font-size: 16px; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Noise texture overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.6;
+  }
+
+  .page {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 80px 32px 120px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .nav-home {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    margin-bottom: 28px;
+    transition: color 0.2s;
+  }
+
+  .nav-home:hover { color: var(--accent); }
+
+  /* ── HEADER ── */
+  .header {
+    border-top: 2px solid var(--ink);
+    border-bottom: 1px solid var(--line);
+    padding: 28px 0 24px;
+    margin-bottom: 56px;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  .title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 6vw, 3.8rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .title em {
+    color: var(--accent);
+    font-style: italic;
+  }
+
+  .subtitle {
+    margin-top: 16px;
+    font-size: 0.95rem;
+    color: var(--warm-mid);
+    font-weight: 400;
+    max-width: 460px;
+    line-height: 1.6;
+  }
+
+  /* ── INTRO ── */
+  .intro {
+    background: var(--paper);
+    border-left: 3px solid var(--accent);
+    padding: 24px 28px;
+    border-radius: 2px;
+    margin-bottom: 64px;
+    animation: fadeUp 0.9s ease 0.1s both;
+  }
+
+  .intro p {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-style: italic;
+    color: var(--warm-mid);
+    line-height: 1.75;
+  }
+
+  .intro p + p { margin-top: 10px; }
+
+  /* ── STEPS ── */
+  .steps { display: flex; flex-direction: column; gap: 0; }
+
+  .step {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 0 28px;
+    padding: 40px 0;
+    border-bottom: 1px solid var(--line);
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.55s ease, transform 0.55s ease;
+  }
+
+  .step.visible { opacity: 1; transform: translateY(0); }
+
+  .step:first-child { padding-top: 0; }
+  .step:last-child { border-bottom: none; }
+
+  /* Letter column */
+  .step-letter {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding-top: 4px;
+  }
+
+  .letter-char {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .letter-connector {
+    width: 1px;
+    flex: 1;
+    min-height: 20px;
+    background: linear-gradient(to bottom, var(--accent-light), transparent);
+  }
+
+  /* Content column */
+  .step-content {}
+
+  .step-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 4px;
+    font-weight: 500;
+  }
+
+  .step-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 12px;
+    line-height: 1.25;
+  }
+
+  .step-body {
+    font-size: 0.925rem;
+    color: var(--warm-mid);
+    line-height: 1.75;
+  }
+
+  .step-body p + p { margin-top: 10px; }
+
+  /* Highlight quote within step */
+  .step-quote {
+    background: var(--paper);
+    border-left: 2px solid var(--accent-light);
+    padding: 10px 16px;
+    border-radius: 1px;
+    margin: 14px 0;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 0.9rem;
+    color: var(--ink);
+  }
+
+  /* Bullet list inside steps */
+  .step-list {
+    list-style: none;
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .step-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.9rem;
+    color: var(--warm-mid);
+  }
+
+  .step-list li::before {
+    content: '';
+    display: block;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+    margin-top: 8px;
+    flex-shrink: 0;
+  }
+
+  /* ── CLOSING ── */
+  .closing {
+    margin-top: 72px;
+    text-align: center;
+    animation: fadeUp 0.9s ease 0.2s both;
+    opacity: 0;
+    animation-fill-mode: forwards;
+  }
+
+  .closing.visible { opacity: 1; }
+
+  .closing-rule {
+    width: 48px;
+    height: 2px;
+    background: var(--accent);
+    margin: 0 auto 28px;
+  }
+
+  .closing-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-style: italic;
+    color: var(--warm-mid);
+    line-height: 1.7;
+    max-width: 420px;
+    margin: 0 auto;
+  }
+
+  .closing-final {
+    margin-top: 32px;
+    display: inline-block;
+    background: var(--ink);
+    color: var(--cream);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 10px 24px;
+    border-radius: 2px;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    margin-top: 64px;
+    border-top: 1px solid var(--line);
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .tracker {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 3px;
+    padding: 20px 24px;
+    margin-top: 48px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .tracker-check {
+    font-size: 1.4rem;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .tracker-text {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 0.95rem;
+    color: var(--ink);
+  }
+
+  .tracker-sub {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 3px;
+    font-style: normal;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 520px) {
+    .page { padding: 48px 20px 80px; }
+    .step { grid-template-columns: 44px 1fr; gap: 0 18px; }
+    .letter-char { font-size: 2rem; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="nav-home" href="index.html">← Home</a>
+
+  <!-- Header -->
+  <header class="header">
+    <p class="eyebrow">A gentle guide · Study recovery</p>
+    <h1 class="title">The <em>RE·START</em><br>Loop</h1>
+    <p class="subtitle">A simple way to begin studying again — even after wasting days.</p>
+  </header>
+
+  <!-- Intro -->
+  <div class="intro">
+    <p>Let's be honest… You didn't "ruin everything."</p>
+    <p>You just stopped for a few days — and now it feels hard to begin again. That heavy feeling? The guilt? The overthinking? <strong>That's what actually keeps you stuck.</strong> Not laziness.</p>
+    <p>So instead of forcing a big comeback, try this softer way.</p>
+  </div>
+
+  <!-- Steps -->
+  <div class="steps">
+
+    <div class="step">
+      <div class="step-letter">
+        <span class="letter-char">R</span>
+        <span class="letter-connector"></span>
+      </div>
+      <div class="step-content">
+        <p class="step-label">Step 01</p>
+        <h2 class="step-title">Release the guilt.</h2>
+        <div class="step-body">
+          <p>Before you even open your book, pause. Say this to yourself:</p>
+          <div class="step-quote">"Okay… those days are gone. I start from now."</div>
+          <p>No blaming. No overthinking. Because the truth is — guilt doesn't push you forward. It just makes starting harder.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-letter">
+        <span class="letter-char">E</span>
+        <span class="letter-connector"></span>
+      </div>
+      <div class="step-content">
+        <p class="step-label">Step 02</p>
+        <h2 class="step-title">Enter with just 10 minutes.</h2>
+        <div class="step-body">
+          <p>Just sit down and say: <em>"I'll do 10 minutes. That's it."</em></p>
+          <p>Put on a timer. Open your notes. Read something easy. Most of the time, you'll continue — but even if you don't, you still showed up. A win-win.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-letter">
+        <span class="letter-char">S</span>
+        <span class="letter-connector"></span>
+      </div>
+      <div class="step-content">
+        <p class="step-label">Step 03</p>
+        <h2 class="step-title">Shrink it down.</h2>
+        <div class="step-body">
+          <p>Right now, your brain doesn't want "big tasks." So don't give it one. Write a small list. Instead of a full chapter, try something tiny:</p>
+          <ul class="step-list">
+            <li>One concept</li>
+            <li>One page</li>
+            <li>A couple of questions</li>
+          </ul>
+          <p style="margin-top:14px;">Starting small isn't being lazy — it's being smart when you feel stuck.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-letter">
+        <span class="letter-char">T</span>
+        <span class="letter-connector"></span>
+      </div>
+      <div class="step-content">
+        <p class="step-label">Step 04</p>
+        <h2 class="step-title">Touch familiar things first.</h2>
+        <div class="step-body">
+          <p>Don't jump into new topics immediately. Start with things you already kind of know:</p>
+          <ul class="step-list">
+            <li>Formulas you've seen before</li>
+            <li>Chapter headings and summaries</li>
+            <li>Diagrams and flowcharts</li>
+            <li>Old practice questions</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-letter">
+        <span class="letter-char">A</span>
+        <span class="letter-connector"></span>
+      </div>
+      <div class="step-content">
+        <p class="step-label">Step 05</p>
+        <h2 class="step-title">Avoid just one distraction.</h2>
+        <div class="step-body">
+          <p>You don't need a perfect setup. Just remove the <em>one</em> thing that distracts you most:</p>
+          <ul class="step-list">
+            <li>Put your phone in another room</li>
+            <li>Turn on airplane mode</li>
+          </ul>
+          <p style="margin-top:14px;">That one small change can make a surprisingly big difference.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-letter">
+        <span class="letter-char">R</span>
+        <span class="letter-connector"></span>
+      </div>
+      <div class="step-content">
+        <p class="step-label">Step 06</p>
+        <h2 class="step-title">Reset early — this is important.</h2>
+        <div class="step-body">
+          <p>On Day 1, don't try to do too much. Even if you feel like continuing… stop after 20–30 minutes.</p>
+          <p>Leave while it still feels <em>okay</em>. So tomorrow, your brain doesn't resist coming back.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-letter">
+        <span class="letter-char">T</span>
+      </div>
+      <div class="step-content">
+        <p class="step-label">Step 07</p>
+        <h2 class="step-title">Track your comeback.</h2>
+        <div class="step-body">
+          <p>At the end, don't count hours. Just write one line:</p>
+          <div class="step-quote">✔ "I showed up today."</div>
+          <p>That's it. Because right now, <strong>consistency matters more than how much you study.</strong></p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Tracker card -->
+  <div class="tracker">
+    <div class="tracker-check">✔</div>
+    <div>
+      <div class="tracker-text">"I showed up today."</div>
+      <div class="tracker-sub">Your only goal for Day 1 — nothing more is needed.</div>
+    </div>
+  </div>
+
+  <!-- Closing -->
+  <div class="closing" id="closing">
+    <div class="closing-rule"></div>
+    <p class="closing-text">You don't need motivation.<br>You don't need a perfect plan.<br>You just need a gentle restart.</p>
+    <br>
+    <span class="closing-final">And this is it.</span>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">
+    <span class="footer-label">The RE·START Loop</span>
+    <span class="footer-label">Study Recovery Guide</span>
+  </div>
+
+</div>
+
+<script>
+  // Scroll-triggered step reveals
+  const steps = document.querySelectorAll('.step');
+  const closing = document.getElementById('closing');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, 60);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  steps.forEach(step => observer.observe(step));
+  observer.observe(closing);
+
+  // Stagger the first few visible ones on load
+  setTimeout(() => {
+    steps.forEach((step, i) => {
+      const rect = step.getBoundingClientRect();
+      if (rect.top < window.innerHeight) {
+        setTimeout(() => step.classList.add('visible'), i * 80);
+      }
+    });
+  }, 300);
+</script>
+</body>
+</html>

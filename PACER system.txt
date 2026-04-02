@@ -1,0 +1,134 @@
+
+THE PACER SYSTEM — How to Remember Everything You Read
+
+Not all information is equal. Break what you read into FIVE categories:
+P — Procedural
+A — Analogous
+C — Conceptual
+E — Evidence
+R — Reference
+Stage 1 (Consumption): Identify which PACER category your information belongs to.
+Stage 2 (Digestion):
+
+Apply the targeted process for that category.
+
+P — PROCEDURAL
+WHAT IT IS:
+Information that tells you HOW something should be executed.
+Examples: coding steps, clinical techniques, language learning, instructions.
+TARGETED PROCESS: PRACTICE
+ Apply and practice it in real life AS EARLY AS POSSIBLE.
+ Do NOT spend time memorizing it — practice it instead.
+ If you don't have time to practice right now: stop consuming and wait,
+or move on to something else.
+
+A — ANALOGOUS
+WHAT IT IS:
+Information related to something you already know — directly or indirectly.
+Example: Learning muscle contraction physiology reminds you of your swimming
+technique. Connecting the two  an analogy.
+Analogies can also form within a topic (e.g., a new method reminding you of
+an old one from last semester).
+Note: Analogous info can exist as a subset inside both Procedural AND
+Conceptual information.
+TARGETED PROCESS: CRITIQUE
+
+Once you've created an analogy, examine it critically:
+ In what ways are these two things similar?
+ In what ways are they different?
+ When does this analogy break down?
+ Is there a better or more accurate analogy?
+
+C — CONCEPTUAL
+WHAT IT IS:
+The WHAT of a subject. For most science subjects, this is the majority of
+what you need to learn. Includes:
+ Facts and explanations
+ Theories and principles
+ Relationships between concepts
+ Ways a concept can be applied
+TARGETED PROCESS: MAPPING
+Use nonlinear, networkbased notetaking (e.g., mind maps).
+Why: Conceptual knowledge exists as a NETWORK, not a linear sequence. An
+expert can start at any point and navigate anywhere — that's what enables
+complex problem solving. Your job is to recreate that network, not memorize
+a sequence word for word.
+How:
+ As you read, draw a map of what you're learning.
+ Add to it, reorganize it, and grow it as you read more.
+ Add analogies to the map where relevant.
+
+E — EVIDENCE
+WHAT IT IS:
+Detailed facts, statistics, or cases that make conceptual info more concrete.
+Example: Not just knowing how WWI started conceptually, but knowing the
+specific dates, people, events, and locations that prove the concept.
+TARGETED PROCESS: STORE AND REHEARSE
+STORE (while consuming):
+ Note it down immediately — in a second brain (Notion, Roam, Obsidian),
+on your concept map, in flashcards, or in a document.
+REHEARSE (later — end of day or week):
+ Think about HOW you'll need to use this information.
+
+ Apply it: solve problems, write answers, teach it, write essays using
+it as a supporting example.
+
+R — REFERENCE
+WHAT IT IS:
+Nittygritty specific details that don't change your conceptual understanding
+but that you may need to recall later.
+Examples: exact value of a mathematical constant, a specific gene name,
+a molecule in a disease, a list of coding attributes.
+TARGETED PROCESS: STORE AND REHEARSE (with a difference from Evidence)
+STORE: Same as Evidence — dump it into flashcards or your second brain.
+REHEARSE: Since reference info is mainly used for direct fact recall
+(not problem solving), use FLASHCARDS with spaced repetition and active
+recall. Recommended app: ANKI (~30 min/day).
+
+
+SUMMARY TABLE
+
+Category
+
+| What it is
+
+| Targeted Process
+
+||P Procedural
+
+| HOW to do something
+
+| Practice (ASAP)
+
+A Analogous
+
+| Linked to prior knowledge
+
+| Critique the analogy
+
+C Conceptual
+
+| WHAT something is (facts, theories) | Mapping
+
+E Evidence
+
+| Makes concepts concrete
+
+| Store & Rehearse
+
+R Reference
+
+| Specific detail you may need later
+
+| Store & Rehearse (Anki)
+
+
+THE GOLDEN RULE
+
+Keep Stage 1 (Consumption) and Stage 2 (Digestion) BALANCED.
+Everything you consume must be digested — only then does real learning occur.
+Studies suggest up to 90% of consumed info is forgotten without digestion.
+Spend LESS time consuming. Spend MORE time digesting.
+
+
+
