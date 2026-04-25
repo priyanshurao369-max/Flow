@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Man Who Remembered Everything — FLOW</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --cream: #F5F0E8;
+    --ink: #1A1612;
+    --warm-mid: #6B5E4E;
+    --accent: #C4703F;
+    --accent-light: #E8C4A0;
+    --muted: #9B8F82;
+    --paper: #EDE8DF;
+    --line: rgba(107,94,78,0.18);
+  }
+
+  html { font-size: 16px; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Noise texture */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.6;
+  }
+
+  .page {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 80px 32px 120px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .nav-home {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    margin-bottom: 28px;
+    transition: color 0.2s;
+  }
+
+  .nav-home:hover { color: var(--accent); }
+
+  .header {
+    border-top: 2px solid var(--ink);
+    border-bottom: 1px solid var(--line);
+    padding: 28px 0 24px;
+    margin-bottom: 56px;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  .title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 6vw, 3.8rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .title em {
+    color: var(--accent);
+    font-style: italic;
+  }
+
+  .subtitle {
+    margin-top: 16px;
+    font-size: 0.95rem;
+    color: var(--warm-mid);
+    font-weight: 400;
+    max-width: 460px;
+    line-height: 1.6;
+  }
+
+  .article-content {
+    animation: fadeUp 0.9s ease 0.1s both;
+  }
+
+  p { margin-bottom: 24px; }
+
+  .image-container {
+    margin: 48px 0;
+    background: var(--paper);
+    padding: 12px;
+    border-radius: 4px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+  }
+
+  .image-container img {
+    width: 100%;
+    display: block;
+    border-radius: 2px;
+  }
+
+  .image-caption {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin-top: 12px;
+    text-align: center;
+  }
+
+  .feat-list {
+    list-style: none;
+    margin: 32px 0;
+    padding-left: 20px;
+    border-left: 1px solid var(--line);
+  }
+
+  .feat-list li {
+    position: relative;
+    padding-left: 24px;
+    margin-bottom: 16px;
+    font-size: 1.05rem;
+    color: var(--warm-mid);
+  }
+
+  .feat-list li::before {
+    content: '—';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+  }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    margin: 56px 0 24px;
+    color: var(--ink);
+  }
+
+  .highlight-box {
+    background: var(--paper);
+    border-left: 3px solid var(--accent);
+    padding: 32px;
+    margin: 48px 0;
+    border-radius: 2px;
+  }
+
+  .highlight-box p:last-child { margin-bottom: 0; }
+
+  .method-card {
+    background: white;
+    border: 1px solid var(--line);
+    padding: 32px;
+    margin-bottom: 24px;
+    border-radius: 4px;
+    transition: transform 0.3s ease;
+  }
+
+  .method-card:hover {
+    transform: translateY(-4px);
+  }
+
+  .method-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    margin-bottom: 12px;
+    display: block;
+  }
+
+  .method-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+
+  .closing {
+    margin-top: 80px;
+    text-align: center;
+    border-top: 1px solid var(--line);
+    padding-top: 60px;
+  }
+
+  .closing-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-style: italic;
+    color: var(--warm-mid);
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 600px) {
+    .page { padding: 48px 24px; }
+    .title { font-size: 2.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <a class="nav-home" href="index.html">← All Notes</a>
+
+  <header class="header">
+    <p class="eyebrow">Memory & Learning</p>
+    <h1 class="title">The Man Who <em>Remembered</em><br>His Own Birth</h1>
+    <p class="subtitle">The story of Kim Peek, the real 'Rain Man', and why memory isn't the bottleneck to learning.</p>
+  </header>
+
+  <main class="article-content">
+    <p>In 1988, a movie came out called <em>Rain Man</em>.</p>
+    <p>One of the main characters is an autistic savant mega genius. He can memorise phone book listings and baseball stats and count cards in blackjacks with no effort.</p>
+    <p>And this character was based on a real man named <strong>Kim Peek</strong>.</p>
+
+    <div class="image-container">
+      <img src="assets/rain-man-poster.png" alt="Rain Man Artistic Poster Concept">
+      <p class="image-caption">Artistic interpretation of the Rain Man concept</p>
+    </div>
+
+    <p>Here’s the thing… Kim Peek had a memory so unbelievably ridiculous that they had to tone it down for the movie.</p>
+    <p>Take a look at this list of Kim Peek’s feats:</p>
+
+    <ul class="feat-list">
+      <li>He could read two pages at the same time (one with each eyeball 👀)</li>
+      <li>He memorised with perfect recall at least 12,000 books</li>
+      <li>He had a job mentally calculating the payroll for 86 employees</li>
+      <li>He could give driving directions between any two cities in the world because he memorised maps of the ENTIRE WORLD</li>
+      <li>Kim Peek would interrupt Shakespeare plays when the actors deviated from their lines because he had memorised every play word for word.</li>
+    </ul>
+
+    <p>(And yes, he is reported to have been able to remember his own birth…)</p>
+
+    <h2>What was Kim’s secret?</h2>
+    <p>The secret to Kim Peek’s amazing mental abilities was his condition. He had an ultra-rare condition called FG syndrome. Kim was born with macrocephaly (abnormally large brain) and no corpus callosum (neurons that connect the two hemispheres of the brain together).</p>
+    <p>To compensate, scientists believe Kim formed new neural connections in his brain to compensate for the fact his two hemispheres didn’t communicate with each other, explaining his profound memory.</p>
+
+    <div class="highlight-box">
+      <p>Another symptom of FG syndrome was intellectual disability…</p>
+      <p>That’s right… despite his superhuman reading speed and memory, he struggled to reason and problem-solve. Kim Peek would still struggle to pass your exam.</p>
+    </div>
+
+    <div class="image-container">
+      <img src="assets/kim-peek.png" alt="Stylized Illustration of Kim Peek's Mind">
+      <p class="image-caption">Conceptualizing the 'Mega Genius' mind</p>
+    </div>
+
+    <h2>So, why am I telling you this?</h2>
+    <p>The reason I’m telling you this story is because too many people think reading faster and having a better memory is the secret to being a successful learner. <strong>It’s not.</strong></p>
+    <p>I actually trained myself to read at over 1000 words per minute when I was 17. It didn’t help me learn any faster. Why? Because that’s not the bottleneck to learning.</p>
+    <p>In fact, the bottleneck to learning is almost never how quickly you can consume information. It’s how quickly you can <strong>process and organise</strong> what’s been consumed.</p>
+    <p>90% of the time spent learning is on understanding, organising, and consolidating your memory. 10% is on literally reading or listening to new information.</p>
+
+    <h2>Here’s what makes a real difference</h2>
+    <p>Instead of reading twice as fast, it’s better (and easier) to double your actual thinking and organising ability.</p>
+
+    <div class="method-card">
+      <span class="method-label">Technique 01</span>
+      <h3 class="method-title">Paint the Picture</h3>
+      <p>Connect every new idea back to the big picture. If you don’t see how it relates to the overall system, you don't understand it yet.</p>
+    </div>
+
+    <div class="method-card">
+      <span class="method-label">Technique 02</span>
+      <h3 class="method-title">Read Less, Pause More</h3>
+      <p>The bottleneck isn’t on paper, it’s in your brain. Pause frequently and think about what you’ve read. Don’t read any more until you feel like everything makes sense.</p>
+    </div>
+
+    <div class="method-card">
+      <span class="method-label">Technique 03</span>
+      <h3 class="method-title">Literally Paint the Picture</h3>
+      <p>It’s hard to keep track of more than a few ideas at once. Use non-linear maps to track your thoughts and think on paper.</p>
+    </div>
+
+    <div class="closing">
+      <p class="closing-text">Stop collecting facts. Start building understanding.</p>
+    </div>
+  </main>
+</div>
+
+</body>
+</html>
